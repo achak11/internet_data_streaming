@@ -1,0 +1,41 @@
+public class Utility {
+
+    /* Util method that takes size of array as param generates a
+     list of random numbers between 1 and 2^32 -1 and returns it  */
+    public int[] generateRandomNum(int size){
+        int [] list = new int[size];
+            int start = 1;
+            int end = (int) Math.pow(2, 32) - 1;
+            for (int i = 0; i < size; i++) {
+                int randomNum = (int) (Math.random() * (end - start)); 
+                list[i] = randomNum;
+            }
+            return list;
+    }
+
+    /* Util method that takes size of array as param and 
+    returns an array with all values initialized as 0 */
+    public int [] setToZero(int numEntries){
+        int [] list = new int[numEntries];
+        for (int i = 0; i < numEntries; i++) {
+        list[i] = 0;
+        }
+        return list;
+    }
+
+    /* Util method that takes current flow ID, the multi hash 
+    array with random int and the table length as params and calculate the multi hash */     
+    public int calculateHash(int flowID, int multiHashArrayValue, int tableLength) {
+        int hashValue = (flowID ^ multiHashArrayValue);    
+        hashValue -= (hashValue<<6);
+        hashValue ^= (hashValue>>17);
+        hashValue -= (hashValue<<9);
+        hashValue ^= (hashValue<<4);
+        hashValue -= (hashValue<<3);
+        hashValue ^= (hashValue<<10);
+        hashValue ^= (hashValue>>15);
+        return hashValue % tableLength;
+    }
+
+
+}
